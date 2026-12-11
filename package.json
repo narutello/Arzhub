@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --experimental-strip-types --test src/lib/market.test.ts",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "liquid-glass": "node scripts/fetch-liquid-glass.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
