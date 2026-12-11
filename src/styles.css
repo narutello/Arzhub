@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant glass (&:where(.glass, .glass *));
 
 :root {
   --background: #f3efe6;
@@ -42,6 +43,50 @@
     0 0 0 1px rgba(240, 235, 227, 0.07),
     0 2px 12px rgba(0, 0, 0, 0.35);
   color-scheme: dark;
+}
+
+/*
+ * Glass mode — soft depth so Liquid Glass refraction has something to bend.
+ * Surfaces stay translucent; real glass components sit on top when available.
+ */
+.glass {
+  --background: #e8eef5;
+  --foreground: #152033;
+  --card: color-mix(in oklab, #ffffff 72%, transparent);
+  --card-2: color-mix(in oklab, #ffffff 48%, transparent);
+  --muted: #4a5a6e;
+  --subtle: #6b7c90;
+  --border: color-mix(in oklab, #152033 10%, transparent);
+  --border-strong: color-mix(in oklab, #152033 18%, transparent);
+  --accent: #3d7a9a;
+  --accent-fg: #f4f8fc;
+  --up: #1f8a5a;
+  --down: #c23b3b;
+  --ring: #3d7a9a;
+  --shadow-border:
+    0 0 0 1px rgba(21, 32, 51, 0.06),
+    0 4px 24px rgba(45, 90, 130, 0.08);
+  color-scheme: light;
+}
+
+.glass body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(120, 170, 220, 0.35), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(180, 140, 220, 0.22), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(100, 190, 180, 0.18), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Fallback glass surfaces when WebGL GlassCard is not wrapping an element */
+.glass .glass-surface {
+  background: color-mix(in oklab, #ffffff 55%, transparent);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  border: 1px solid color-mix(in oklab, #ffffff 55%, transparent);
+  box-shadow:
+    0 0 0 1px rgba(21, 32, 51, 0.04),
+    0 8px 32px rgba(45, 90, 130, 0.1);
 }
 
 @theme inline {
@@ -99,7 +144,6 @@
     border-color: var(--border);
   }
 
-  /* Kill focus outline + tap highlight on chart SVGs (mobile browsers add thick black border) */
   .recharts-wrapper,
   .recharts-wrapper *,
   .recharts-surface,

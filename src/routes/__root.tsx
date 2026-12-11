@@ -13,8 +13,8 @@ import appCss from "../styles.css?url";
 
 const APP_NAME = "ارزهاب";
 
-// Default light. Dark only when user explicitly saved "dark".
-const THEME_BOOT = `(function(){try{if(localStorage.getItem("arzhub-theme")==="dark")document.documentElement.classList.add("dark");}catch(e){}})();`;
+// Default light. Apply stored theme before paint to avoid flash.
+const THEME_BOOT = `(function(){try{var t=localStorage.getItem("arzhub-theme");var r=document.documentElement;if(t==="dark"){r.classList.add("dark");r.dataset.theme="dark";}else if(t==="glass"){r.classList.add("glass");r.dataset.theme="glass";}else{r.dataset.theme="light";}}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({

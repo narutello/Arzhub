@@ -2,8 +2,10 @@ import { Link } from "@tanstack/react-router";
 import { ChangeBadge, PriceValue } from "@/components/price";
 import { CopyPriceButton } from "@/components/copy-price-button";
 import { StarButton } from "@/components/star-button";
+import { useThemeOptional } from "@/components/theme";
 import type { Quote } from "@/lib/types";
 import { formatToman } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 export function CurrencyRow({ quote }: { quote: Quote }) {
   const unit = quote.currency.quoteUnitLabel;
@@ -45,11 +47,19 @@ export function CurrencyRow({ quote }: { quote: Quote }) {
 }
 
 export function HeroCard({ quote }: { quote: Quote }) {
+  const theme = useThemeOptional();
+  const isGlass = theme === "glass";
+
   return (
     <Link
       to="/currencies/$code"
       params={{ code: quote.code.toLowerCase() }}
-      className="flex flex-col gap-3.5 rounded-xl bg-card p-4 shadow-card transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(28,36,48,0.08),0_4px_16px_rgba(28,36,48,0.06)] active:translate-y-0 dark:hover:shadow-[0_0_0_1px_rgba(240,235,227,0.1),0_4px_20px_rgba(0,0,0,0.35)]"
+      className={cn(
+        "flex flex-col gap-3.5 rounded-xl p-4 transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 active:translate-y-0",
+        isGlass
+          ? "glass-surface"
+          : "bg-card shadow-card hover:shadow-[0_0_0_1px_rgba(28,36,48,0.08),0_4px_16px_rgba(28,36,48,0.06)] dark:hover:shadow-[0_0_0_1px_rgba(240,235,227,0.1),0_4px_20px_rgba(0,0,0,0.35)]",
+      )}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
