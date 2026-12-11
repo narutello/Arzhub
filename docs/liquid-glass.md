@@ -1,31 +1,35 @@
-# حالت شیشه‌ای (Liquid Glass)
+# حالت شیشه‌ای واقعی (Liquid Glass UI)
 
-حالت سوم تم (`glass`) در ارزهاب فعال است.
+## مهم
+حالت «شیشه‌ای» در تم فقط وقتی **Liquid Glass واقعی** است که موتور WebGL نصب شده باشد.
 
-## الان چه چیزی کار می‌کند؟
+## نصب (یک دستور)
 
-- سوییچ تم: روشن → تاریک → شیشه‌ای → روشن
-- پس‌زمینه گرادیان ملایم
-- کارت‌های Hero، هدر و ناو موبایل با `backdrop-blur` شیشه‌ای
+```bash
+npm run liquid-glass
+```
 
-## ارتقا به Liquid Glass واقعی (WebGL)
+این دستور فایل‌های رسمی را از ریپوی
+[bilalgursen/liquid-glass](https://github.com/bilalgursen/liquid-glass)
+می‌گیرد و در `src/components/liquid-glass/` می‌گذارد:
 
-کامپوننت‌های [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) با WebGL2 رندر می‌شوند.
+- `engine.ts` — موتور WebGL2
+- `dom-snapshot.ts`
+- `glass-layer.tsx`
+- `glass-card.tsx`
+- `index.ts`
 
-نصب فقط `GlassCard`:
+معادل دستی:
 
 ```bash
 npx shadcn@4.24.1 add https://liquidglass.onemorethink.dev/r/card.json
 ```
 
-بعد از نصب، پوشه `src/components/liquid-glass/` ساخته می‌شود. می‌توانی کارت‌های مهم را این‌طور بپیچی:
+## استفاده
 
-```tsx
-import { GlassCard } from "@/components/liquid-glass"
+1. `npm run liquid-glass`
+2. `npm run dev`
+3. دکمه تم را بزن تا به **شیشه‌ای** برسی
+4. کارت‌های Hero باید refraction واقعی داشته باشند (لبه خم می‌شود، پشت کارت مات و منحرف می‌شود)
 
-<GlassCard className="p-4">…</GlassCard>
-```
-
-قواعد کتابخانه:
-- فایل‌های engine را دست‌کاری نکن
-- فقط از props و className سفارشی کن
+بدون این نصب، فقط fallback با رنگ/blur دیده می‌شود — آن Liquid Glass نیست.
