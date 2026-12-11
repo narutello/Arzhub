@@ -24,7 +24,6 @@
   color-scheme: light;
 }
 
-/* Warm night — same cream/teal DNA as light, not pure charcoal */
 .dark {
   --background: #16141a;
   --foreground: #f0ebe3;
@@ -45,48 +44,47 @@
   color-scheme: dark;
 }
 
-/*
- * Glass mode — soft depth so Liquid Glass refraction has something to bend.
- * Surfaces stay translucent; real glass components sit on top when available.
- */
-.glass {
-  --background: #e8eef5;
-  --foreground: #152033;
-  --card: color-mix(in oklab, #ffffff 72%, transparent);
-  --card-2: color-mix(in oklab, #ffffff 48%, transparent);
-  --muted: #4a5a6e;
-  --subtle: #6b7c90;
-  --border: color-mix(in oklab, #152033 10%, transparent);
-  --border-strong: color-mix(in oklab, #152033 18%, transparent);
-  --accent: #3d7a9a;
+/* Glass theme — visible gradient + translucent surfaces */
+html.glass {
+  --background: #c8d9ef;
+  --foreground: #122033;
+  --card: rgba(255, 255, 255, 0.45);
+  --card-2: rgba(255, 255, 255, 0.28);
+  --muted: #3d5168;
+  --subtle: #5a6f88;
+  --border: rgba(255, 255, 255, 0.45);
+  --border-strong: rgba(255, 255, 255, 0.65);
+  --accent: #2f6f96;
   --accent-fg: #f4f8fc;
-  --up: #1f8a5a;
+  --up: #1a7a52;
   --down: #c23b3b;
-  --ring: #3d7a9a;
+  --ring: #2f6f96;
   --shadow-border:
-    0 0 0 1px rgba(21, 32, 51, 0.06),
-    0 4px 24px rgba(45, 90, 130, 0.08);
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 10px 40px rgba(40, 80, 140, 0.18);
   color-scheme: light;
 }
 
-.glass body {
-  background-color: var(--background);
+html.glass body {
+  background-color: #c8d9ef;
   background-image:
-    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(120, 170, 220, 0.35), transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(180, 140, 220, 0.22), transparent 50%),
-    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(100, 190, 180, 0.18), transparent 45%);
+    radial-gradient(ellipse 90% 70% at 5% -10%, rgba(90, 160, 255, 0.55), transparent 55%),
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(180, 120, 255, 0.4), transparent 50%),
+    radial-gradient(ellipse 70% 50% at 50% 110%, rgba(60, 200, 180, 0.35), transparent 50%),
+    linear-gradient(180deg, #b8d0f0 0%, #d4e4f7 40%, #c5daf0 100%);
   background-attachment: fixed;
+  min-height: 100dvh;
 }
 
-/* Fallback glass surfaces when WebGL GlassCard is not wrapping an element */
-.glass .glass-surface {
-  background: color-mix(in oklab, #ffffff 55%, transparent);
-  backdrop-filter: blur(16px) saturate(1.35);
-  -webkit-backdrop-filter: blur(16px) saturate(1.35);
-  border: 1px solid color-mix(in oklab, #ffffff 55%, transparent);
+/* CSS frost fallback if WebGL not ready */
+html.glass .glass-surface {
+  background: rgba(255, 255, 255, 0.38);
+  backdrop-filter: blur(20px) saturate(1.6);
+  -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    0 0 0 1px rgba(21, 32, 51, 0.04),
-    0 8px 32px rgba(45, 90, 130, 0.1);
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+    0 12px 40px rgba(40, 90, 150, 0.15);
 }
 
 @theme inline {

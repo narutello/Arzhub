@@ -15,6 +15,8 @@ import {
 import { CryptoSection } from "@/components/crypto-section";
 import { Converter } from "@/components/converter";
 import { Input } from "@/components/ui/input";
+import { Surface } from "@/components/surface";
+import { useThemeOptional } from "@/components/theme";
 import {
   EmptySearch,
   ErrorState,
@@ -22,6 +24,7 @@ import {
   OfflineBanner,
   StaleBanner,
 } from "@/components/states";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   loader: () => getRates(),
@@ -43,6 +46,8 @@ function Home() {
   const { snapshot, error, stale, offline, isLoading, refetch } =
     useMarket(initial);
   const [q, setQ] = useState("");
+  const theme = useThemeOptional();
+  const isGlass = theme === "glass";
 
   const filtered = useMemo(() => {
     if (!snapshot) return [];
@@ -71,9 +76,10 @@ function Home() {
     );
   }
 
+  const list = searching ? filtered : fxOnly;
+
   return (
     <div className="space-y-8">
-      {/* Page intro — compact, not competing with market status */}
       <header className="space-y-1">
         <h1 className="text-xl font-semibold tracking-tight sm:text-2xl">
           بازار ارز و طلا
@@ -86,13 +92,9 @@ function Home() {
       {offline ? <OfflineBanner /> : null}
       {stale && error ? <StaleBanner message={error} /> : null}
 
-      {/* Primary signal */}
       <MarketStatus snapshot={snapshot} />
-
-      {/* Featured currencies */}
       <FeaturedGrid quotes={snapshot.quotes} />
 
-      {/* Secondary market blocks — only when not searching */}
       {!searching ? (
         <div className="space-y-8">
           <MetalsSection quotes={snapshot.quotes} />
@@ -101,7 +103,6 @@ function Home() {
         </div>
       ) : null}
 
-      {/* Full list + search */}
       <section className="space-y-3">
         <div className="flex items-end justify-between gap-3">
           <h2 className="text-base font-medium">
@@ -119,11 +120,17 @@ function Home() {
             aria-label="جستجوی ارز یا طلا"
           />
         </label>
-        {(searching ? filtered : fxOnly).length === 0 ? (
+        {list.length === 0 ? (
           <EmptySearch query={q} />
+        ) : isGlass ? (
+          <Surface className="divide-y divide-white/20 overflow-hidden">
+            {list.map((quote) => (
+              <CurrencyRow key={quote.code} quote={quote} />
+            ))}
+          </Surface>
         ) : (
           <div className="divide-y divide-border overflow-hidden rounded-xl bg-card shadow-card">
-            {(searching ? filtered : fxOnly).map((quote) => (
+            {list.map((quote) => (
               <CurrencyRow key={quote.code} quote={quote} />
             ))}
           </div>

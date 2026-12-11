@@ -14,7 +14,7 @@ export function CurrencyRow({ quote }: { quote: Quote }) {
     <Link
       to="/currencies/$code"
       params={{ code: quote.code.toLowerCase() }}
-      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-card-2/50 active:bg-card-2/70"
+      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-white/20 active:bg-white/30"
     >
       <StarButton code={quote.code} />
       <span className="shrink-0 text-xl leading-none" aria-hidden>
