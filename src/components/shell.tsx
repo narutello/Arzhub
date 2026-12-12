@@ -69,9 +69,9 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl px-4 pb-20 pt-6 md:pb-8">{children}</main>
+      <main className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 md:pb-8">{children}</main>
 
-      <footer className="mx-auto w-full max-w-5xl px-4 pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-5">
+      <footer className="mx-auto w-full max-w-5xl px-4 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-5">
         <div className="flex items-center justify-center border-t border-border py-2.5">
           <a
             href="https://github.com/narutello/Arzhub"
@@ -85,22 +85,37 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
-        <ul className="grid grid-cols-4">
+      {/* Floating capsule bottom nav — mobile only */}
+      <nav
+        className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+        aria-label="منوی اصلی"
+      >
+        <ul
+          className={cn(
+            "pointer-events-auto flex w-full max-w-md items-stretch justify-between gap-0.5",
+            "rounded-full border border-border/60 bg-card/90 px-1.5 py-1.5 shadow-card backdrop-blur-xl",
+            "dark:border-white/10 dark:bg-[#1c1c1e]/92 dark:shadow-[0_8px_32px_rgba(0,0,0,0.45)]",
+          )}
+        >
           {NAV.map((item) => {
             const Icon = item.icon;
             const active = isActive(pathname, item.to);
             return (
-              <li key={item.to}>
+              <li key={item.to} className="min-w-0 flex-1">
                 <Link
                   to={item.to}
                   className={cn(
-                    "flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem]",
-                    active ? "text-foreground" : "text-muted",
+                    "flex flex-col items-center justify-center gap-0.5 rounded-full px-1 py-2 text-[0.625rem] leading-none transition-colors",
+                    active
+                      ? "bg-foreground/10 font-medium text-foreground dark:bg-white/12"
+                      : "text-muted",
                   )}
                 >
-                  <Icon className="size-5" strokeWidth={active ? 2 : 1.6} />
-                  {item.label}
+                  <Icon
+                    className="size-[1.35rem]"
+                    strokeWidth={active ? 2.1 : 1.6}
+                  />
+                  <span className="mt-0.5 truncate">{item.label}</span>
                 </Link>
               </li>
             );
