@@ -7,10 +7,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { Droplets, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export type Theme = "light" | "dark" | "glass";
+export type Theme = "light" | "dark";
 
 const STORAGE_KEY = "arzhub-theme";
 
@@ -24,9 +24,11 @@ const ThemeContext = createContext<{
 function readTheme(): Theme {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (stored === "dark" || stored === "light" || stored === "glass") {
+    if (stored === "dark" || stored === "light") {
       return stored;
     }
+    // Migrate away from removed glass theme
+    if (stored === "glass") return "light";
   } catch {
     /* ignore */
   }
@@ -36,11 +38,11 @@ function readTheme(): Theme {
 function applyToDom(theme: Theme) {
   const root = document.documentElement;
   root.classList.toggle("dark", theme === "dark");
-  root.classList.toggle("glass", theme === "glass");
+  root.classList.remove("glass");
   root.dataset.theme = theme;
 }
 
-const ORDER: Theme[] = ["light", "dark", "glass"];
+const ORDER: Theme[] = ["light", "dark"];
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("light");
@@ -104,7 +106,6 @@ export function useThemeOptional(): Theme {
 const LABELS: Record<Theme, string> = {
   light: "حالت روشن",
   dark: "حالت تاریک",
-  glass: "حالت شیشه‌ای",
 };
 
 export function ThemeToggle() {
@@ -121,8 +122,6 @@ export function ThemeToggle() {
     >
       {!ready || theme === "light" ? (
         <Moon className="size-5" strokeWidth={1.75} />
-      ) : theme === "dark" ? (
-        <Droplets className="size-5" strokeWidth={1.75} />
       ) : (
         <Sun className="size-5" strokeWidth={1.75} />
       )}

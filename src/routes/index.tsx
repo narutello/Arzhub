@@ -15,8 +15,6 @@ import {
 import { CryptoSection } from "@/components/crypto-section";
 import { Converter } from "@/components/converter";
 import { Input } from "@/components/ui/input";
-import { Surface } from "@/components/surface";
-import { useThemeOptional } from "@/components/theme";
 import {
   EmptySearch,
   ErrorState,
@@ -45,8 +43,6 @@ function Home() {
   const { snapshot, error, stale, offline, isLoading, refetch } =
     useMarket(initial);
   const [q, setQ] = useState("");
-  const theme = useThemeOptional();
-  const isGlass = theme === "glass";
 
   const filtered = useMemo(() => {
     if (!snapshot) return [];
@@ -122,11 +118,11 @@ function Home() {
         {list.length === 0 ? (
           <EmptySearch query={q} />
         ) : (
-          <Surface className="divide-y divide-border glass:divide-white/20">
+          <div className="divide-y divide-border overflow-hidden rounded-xl bg-card shadow-card">
             {list.map((quote) => (
               <CurrencyRow key={quote.code} quote={quote} />
             ))}
-          </Surface>
+          </div>
         )}
       </section>
 

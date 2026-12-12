@@ -14,7 +14,7 @@ import appCss from "../styles.css?url";
 const APP_NAME = "ارزهاب";
 
 // Default light. Apply stored theme before paint to avoid flash.
-const THEME_BOOT = `(function(){try{var t=localStorage.getItem("arzhub-theme");var r=document.documentElement;if(t==="dark"){r.classList.add("dark");r.dataset.theme="dark";}else if(t==="glass"){r.classList.add("glass");r.dataset.theme="glass";}else{r.dataset.theme="light";}}catch(e){}})();`;
+const THEME_BOOT = `(function(){try{var t=localStorage.getItem("arzhub-theme");var r=document.documentElement;if(t==="dark"){r.classList.add("dark");r.dataset.theme="dark";}else{r.classList.remove("dark");r.classList.remove("glass");r.dataset.theme="light";}}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({

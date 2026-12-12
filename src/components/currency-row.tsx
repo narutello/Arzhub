@@ -2,8 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ChangeBadge, PriceValue } from "@/components/price";
 import { CopyPriceButton } from "@/components/copy-price-button";
 import { StarButton } from "@/components/star-button";
-import { GlassCard } from "@/components/liquid-glass";
-import { useThemeOptional } from "@/components/theme";
 import type { Quote } from "@/lib/types";
 import { formatToman } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -14,7 +12,7 @@ export function CurrencyRow({ quote }: { quote: Quote }) {
     <Link
       to="/currencies/$code"
       params={{ code: quote.code.toLowerCase() }}
-      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-black/5 active:bg-black/10 glass:hover:bg-white/15"
+      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-card-2/50 active:bg-card-2/70"
     >
       <StarButton code={quote.code} />
       <span className="shrink-0 text-xl leading-none" aria-hidden>
@@ -48,11 +46,18 @@ export function CurrencyRow({ quote }: { quote: Quote }) {
 }
 
 export function HeroCard({ quote }: { quote: Quote }) {
-  const theme = useThemeOptional();
-  const isGlass = theme === "glass";
-
-  const inner = (
-    <>
+  return (
+    <Link
+      to="/currencies/$code"
+      params={{ code: quote.code.toLowerCase() }}
+      className={cn(
+        "flex flex-col gap-3.5 rounded-xl bg-card p-4 shadow-card",
+        "transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(28,36,48,0.08),0_4px_16px_rgba(28,36,48,0.06)]",
+        "active:translate-y-0",
+        "dark:hover:shadow-[0_0_0_1px_rgba(240,235,227,0.1),0_4px_20px_rgba(0,0,0,0.35)]",
+      )}
+    >
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">
           <span className="shrink-0 text-2xl leading-none" aria-hidden>
@@ -89,37 +94,6 @@ export function HeroCard({ quote }: { quote: Quote }) {
           </span>
         ) : null}
       </div>
-    </>
-  );
-
-  if (isGlass) {
-    return (
-      <Link
-        to="/currencies/$code"
-        params={{ code: quote.code.toLowerCase() }}
-        className="block transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
-      >
-        {/* WebGL only here — max 3 hero cards on the home page */}
-        <GlassCard className="flex flex-col gap-3.5 rounded-xl p-4" tint={0.72} blur={4}>
-          {inner}
-        </GlassCard>
-      </Link>
-    );
-  }
-
-  return (
-    <Link
-      to="/currencies/$code"
-      params={{ code: quote.code.toLowerCase() }}
-      className={cn(
-        "flex flex-col gap-3.5 rounded-xl bg-card p-4 shadow-card",
-        "transition-[transform,box-shadow] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]",
-        "hover:-translate-y-0.5 hover:shadow-[0_0_0_1px_rgba(28,36,48,0.08),0_4px_16px_rgba(28,36,48,0.06)]",
-        "active:translate-y-0",
-        "dark:hover:shadow-[0_0_0_1px_rgba(240,235,227,0.1),0_4px_20px_rgba(0,0,0,0.35)]",
-      )}
-    >
-      {inner}
     </Link>
   );
 }

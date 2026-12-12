@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowLeftRight, Home, LineChart, Star } from "lucide-react";
-import { ThemeToggle, useThemeOptional } from "@/components/theme";
+import { ThemeToggle } from "@/components/theme";
 import { cn } from "@/lib/utils";
 
 const NAV = [
@@ -31,24 +31,10 @@ function GitHubIcon({ className }: { className?: string }) {
 
 export function Shell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-  const theme = useThemeOptional();
-  const isGlass = theme === "glass";
 
   return (
-    <div
-      className={cn(
-        "min-h-dvh text-foreground",
-        isGlass ? "bg-transparent" : "bg-background",
-      )}
-    >
-      <header
-        className={cn(
-          "sticky top-0 z-40 border-b border-border",
-          isGlass
-            ? "border-white/25 bg-white/30 backdrop-blur-md"
-            : "bg-background/80 backdrop-blur-md",
-        )}
-      >
+    <div className="min-h-dvh bg-background text-foreground">
+      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4">
           <div className="flex items-center gap-5">
             <Link to="/" className="flex items-center gap-2">
@@ -70,9 +56,7 @@ export function Shell({ children }: { children: ReactNode }) {
                   className={cn(
                     "rounded-md px-3 py-2 text-sm transition-colors duration-150",
                     isActive(pathname, item.to)
-                      ? isGlass
-                        ? "bg-white/35 text-foreground"
-                        : "bg-card-2 text-foreground"
+                      ? "bg-card-2 text-foreground"
                       : "text-muted hover:text-foreground",
                   )}
                 >
@@ -101,14 +85,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </div>
       </footer>
 
-      <nav
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-40 border-t border-border pb-[env(safe-area-inset-bottom)] md:hidden",
-          isGlass
-            ? "border-white/25 bg-white/35 backdrop-blur-md"
-            : "bg-background/90 backdrop-blur-md",
-        )}
-      >
+      <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         <ul className="grid grid-cols-4">
           {NAV.map((item) => {
             const Icon = item.icon;
