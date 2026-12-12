@@ -1,12 +1,10 @@
 import type { ReactNode } from "react";
-import { GlassCard } from "@/components/liquid-glass";
 import { useThemeOptional } from "@/components/theme";
 import { cn } from "@/lib/utils";
 
 /**
- * Card surface.
- * glass theme → real WebGL GlassCard (Liquid Glass UI)
- * light/dark → solid card
+ * Lightweight surface — CSS glass only (no WebGL).
+ * Use GlassCard directly for the few hero accents that need refraction.
  */
 export function Surface({
   children,
@@ -16,17 +14,16 @@ export function Surface({
   className?: string;
 }) {
   const theme = useThemeOptional();
-
-  if (theme === "glass") {
-    return (
-      <GlassCard className={cn("rounded-xl", className)} tint={0.7} blur={5}>
-        {children}
-      </GlassCard>
-    );
-  }
+  const isGlass = theme === "glass";
 
   return (
-    <div className={cn("overflow-hidden rounded-xl bg-card shadow-card", className)}>
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl",
+        isGlass ? "glass-surface" : "bg-card shadow-card",
+        className,
+      )}
+    >
       {children}
     </div>
   );

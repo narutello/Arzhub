@@ -24,7 +24,6 @@ import {
   OfflineBanner,
   StaleBanner,
 } from "@/components/states";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   loader: () => getRates(),
@@ -122,18 +121,12 @@ function Home() {
         </label>
         {list.length === 0 ? (
           <EmptySearch query={q} />
-        ) : isGlass ? (
-          <Surface className="divide-y divide-white/20 overflow-hidden">
+        ) : (
+          <Surface className="divide-y divide-border glass:divide-white/20">
             {list.map((quote) => (
               <CurrencyRow key={quote.code} quote={quote} />
             ))}
           </Surface>
-        ) : (
-          <div className="divide-y divide-border overflow-hidden rounded-xl bg-card shadow-card">
-            {list.map((quote) => (
-              <CurrencyRow key={quote.code} quote={quote} />
-            ))}
-          </div>
         )}
       </section>
 

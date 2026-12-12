@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChangeBadge, PriceValue } from "@/components/price";
 import { CopyPriceButton } from "@/components/copy-price-button";
 import { StarButton } from "@/components/star-button";
-import { Surface } from "@/components/surface";
+import { GlassCard } from "@/components/liquid-glass";
 import { useThemeOptional } from "@/components/theme";
 import type { Quote } from "@/lib/types";
 import { formatToman } from "@/lib/format";
@@ -14,7 +14,7 @@ export function CurrencyRow({ quote }: { quote: Quote }) {
     <Link
       to="/currencies/$code"
       params={{ code: quote.code.toLowerCase() }}
-      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-white/20 active:bg-white/30"
+      className="flex min-h-[4.25rem] items-center gap-3 px-3 py-2.5 transition-colors duration-150 hover:bg-black/5 active:bg-black/10 glass:hover:bg-white/15"
     >
       <StarButton code={quote.code} />
       <span className="shrink-0 text-xl leading-none" aria-hidden>
@@ -99,7 +99,10 @@ export function HeroCard({ quote }: { quote: Quote }) {
         params={{ code: quote.code.toLowerCase() }}
         className="block transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0"
       >
-        <Surface className="flex flex-col gap-3.5 p-4">{inner}</Surface>
+        {/* WebGL only here — max 3 hero cards on the home page */}
+        <GlassCard className="flex flex-col gap-3.5 rounded-xl p-4" tint={0.72} blur={4}>
+          {inner}
+        </GlassCard>
       </Link>
     );
   }

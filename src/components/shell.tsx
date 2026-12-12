@@ -45,7 +45,7 @@ export function Shell({ children }: { children: ReactNode }) {
         className={cn(
           "sticky top-0 z-40 border-b border-border",
           isGlass
-            ? "border-white/30 bg-white/35 backdrop-blur-xl"
+            ? "border-white/25 bg-white/30 backdrop-blur-md"
             : "bg-background/80 backdrop-blur-md",
         )}
       >
@@ -71,7 +71,7 @@ export function Shell({ children }: { children: ReactNode }) {
                     "rounded-md px-3 py-2 text-sm transition-colors duration-150",
                     isActive(pathname, item.to)
                       ? isGlass
-                        ? "bg-white/40 text-foreground"
+                        ? "bg-white/35 text-foreground"
                         : "bg-card-2 text-foreground"
                       : "text-muted hover:text-foreground",
                   )}
@@ -105,7 +105,7 @@ export function Shell({ children }: { children: ReactNode }) {
         className={cn(
           "fixed inset-x-0 bottom-0 z-40 border-t border-border pb-[env(safe-area-inset-bottom)] md:hidden",
           isGlass
-            ? "border-white/30 bg-white/40 backdrop-blur-xl"
+            ? "border-white/25 bg-white/35 backdrop-blur-md"
             : "bg-background/90 backdrop-blur-md",
         )}
       >
