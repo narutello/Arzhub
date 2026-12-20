@@ -14,7 +14,6 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.9",
-    "@persian-tools/persian-tools": "^4.0.4",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
     "@radix-ui/react-avatar": "^1.1.11",
@@ -48,6 +47,7 @@
     "cmdk": "^1.1.1",
     "date-fns": "^4.0.0",
     "lucide-react": "^1.81.0",
+    "persian-number-words": "^2.0.0",
     "react": "^19.3.0",
     "react-day-picker": "^10.0.1",
     "react-dom": "^19.3.0",

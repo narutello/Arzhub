@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { ArrowLeftRight, Check, Copy } from "lucide-react";
-import { numberToWords } from "@persian-tools/persian-tools";
+import { toWords } from "persian-number-words";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CONVERTIBLE, type Currency } from "@/lib/currencies";
@@ -82,8 +82,8 @@ function toPersianWords(value: number): string | null {
   try {
     const intValue = Math.round(value);
     if (!Number.isSafeInteger(intValue)) return null;
-    const words = numberToWords(intValue);
-    return typeof words === "string" ? words : null;
+    const words = toWords(intValue);
+    return typeof words === "string" && words.length > 0 ? words : null;
   } catch {
     return null;
   }
